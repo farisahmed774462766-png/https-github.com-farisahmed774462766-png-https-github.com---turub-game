@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10100f">
+<title>التورب الملكي TURUB</title>
+<style>
+:root{--bg:#10100f;--panel:#1b1a17;--panel2:#242119;--gold:#d6ad55;--gold2:#ffe6a0;--muted:#aaa18e;--green:#1d6b4d;--red:#8e2929}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#302719,#10100f 55%);color:#f7f1e4;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}button:disabled{opacity:.38;cursor:not-allowed}
+.app-header{position:sticky;top:0;z-index:10;background:#12110fee;border-bottom:1px solid #66512b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:9px}.crown{font-size:27px;color:var(--gold2)}.app-name{font-weight:900;color:var(--gold2);font-size:19px}.sub-name{font-size:10px;color:var(--muted);margin-top:3px}
+.header-actions{display:flex;gap:6px;align-items:center}.small-btn,.coin-pill{padding:8px 10px;border-radius:10px;background:#28251e;color:#f5e6c1;border:1px solid #594726;font-size:11px}.coin-pill{font-weight:900;color:var(--gold2)}
+.lobby-scroll{padding:12px 12px 85px;max-width:760px;margin:auto}
+.lobby-art-card{overflow:hidden;border:1px solid #b18a48;border-radius:16px;margin:0 0 12px;box-shadow:0 8px 24px #0008;background:#17120b}.lobby-art-card img{display:block;width:100%;height:auto;max-height:245px;object-fit:cover;object-position:center 42%}.podium-card,.box-panel,.tier-card{background:linear-gradient(145deg,#272319,#171612);border:1px solid #5b4828;border-radius:15px;padding:12px;margin-bottom:10px;box-shadow:0 8px 22px #0005}
+.podium-title{text-align:center;font-size:12px;font-weight:900;color:var(--gold2);margin-bottom:10px}.podium-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pod-spot{text-align:center;background:#171612;border-radius:11px;padding:9px 4px}.pod-av{margin:auto auto 5px;width:35px;height:35px;border:2px solid #92733b;border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-weight:900}.rank1{transform:translateY(-4px);background:#342a17}.pod-name{font-size:11px;font-weight:bold}.pod-stars{font-size:10px;color:var(--gold2);margin-top:4px}
+.tabs-bar{display:flex;gap:5px;overflow:auto;margin:12px 0}.tab-b{white-space:nowrap;background:#211f1a;color:#c9bea7;border:1px solid #504128;border-radius:10px;padding:9px 12px;font-size:11px}.tab-b.active{background:#765722;color:#fff0c4;border-color:#d5ad5b}
+.lobby-tab-sec{display:block}.hidden{display:none!important}.tier-card{cursor:pointer;padding:13px;border-right:4px solid var(--gold)}.tier-beginner{border-right-color:#55a77b}.tier-medium{border-right-color:#65a5cf}.tier-pro{border-right-color:#d6a342}.tier-private{border-right-color:#a78bca}.tier-head,.tier-foot,.row-flex{display:flex;align-items:center;justify-content:space-between;gap:8px}.tier-name{font-size:14px;font-weight:900;color:var(--gold2)}.tier-entry{font-size:10px;color:#f2d99e;background:#342b1b;border:1px solid #6b552d;border-radius:8px;padding:5px 7px}.tier-foot{font-size:10px;color:#c3b9a5;margin-top:9px}.muted-txt{font-size:10px;color:var(--muted);line-height:1.7;margin:6px 0}
+.btn-gold,.btn-act{background:linear-gradient(180deg,#f3d88f,#b98a37);color:#21190b;font-weight:900;border-radius:10px;padding:10px 13px;font-size:11px}.btn-act{background:#2e654d;color:#e4ffef;border:1px solid #4d9a70}.box-panel{padding:12px}.wheel-center{text-align:center}.wheel-arrow{color:var(--gold2);font-size:19px;margin:2px}.wheel-ring{width:180px;height:180px;border-radius:50%;margin:4px auto 10px;border:7px solid #8c6a2e;background:conic-gradient(#a94c3c 0 60deg,#d2a345 60deg 120deg,#447b69 120deg 180deg,#526b9b 180deg 240deg,#8a5d9c 240deg 300deg,#9b7837 300deg);position:relative;display:grid;place-items:center;box-shadow:0 0 0 4px #3a2b16,0 7px 22px #0008}.wheel-slices-labels{position:absolute;inset:0}.sl{position:absolute;font-size:12px;font-weight:900;color:white;text-shadow:0 1px 3px #000}.sl-1{top:18px;right:45px}.sl-2{top:65px;right:15px}.sl-3{bottom:22px;right:35px}.sl-4{bottom:22px;left:35px}.sl-5{top:65px;left:15px}.sl-6{top:18px;left:45px}.wheel-hub{z-index:1;width:65px;height:65px;border-radius:50%;background:#17140f;border:3px solid var(--gold2);display:grid;place-items:center;font-size:10px;color:var(--gold2);font-weight:900}
+.footer-nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#15140ff2;border-top:1px solid #594726;display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom))}.footer-nav button{background:none;color:#bcb29e;font-size:10px;padding:7px 5px;border-radius:8px}.footer-nav button.active{background:#55401d;color:#ffe6a0}
+.play-screen{max-width:760px;margin:auto;padding:10px 10px 24px}.play-top{display:flex;justify-content:space-between;align-items:center;background:#211e18;border:1px solid #574526;border-radius:10px;padding:9px;font-size:10px}.clock-pill{color:var(--gold2);font-weight:bold}
+.majlis-stage{margin-top:10px}.majlis-table{position:relative;min-height:420px;border:9px solid #69451f;border-radius:48%;background:radial-gradient(ellipse,#286044,#123c2b 65%,#0c281e);box-shadow:inset 0 0 0 3px #b18a48,0 10px 25px #0008;overflow:hidden}
+.seat-node{position:absolute;z-index:2;min-width:90px;max-width:115px;text-align:center;background:#171612eF;border:1px solid #a17a3a;border-radius:11px;padding:6px 5px;font-size:10px;box-shadow:0 3px 8px #0008}.sn-0{bottom:8px;left:50%;transform:translateX(-50%)}
+.sn-1{top:42%;right:3%}
+.sn-2{top:7%;right:7%}
+.sn-3{top:7%;left:7%}
+.sn-4{top:42%;left:3%}
+.seat-name{font-weight:900;color:#ffe6a0;line-height:1.5}
+.seat-meta{font-size:9px;color:#f0dfbd;margin-top:4px;line-height:1.6}
+.seat-active{outline:2px solid #f5d47c}
+.seat-topline{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+.seat-badge{font-size:8px;font-weight:900;padding:2px 5px;border-radius:6px;background:#76551f;color:#fff0c4;border:1px solid #d7b76b}
+.seat-avatar{width:36px;height:36px;border-radius:50%;border:2px solid #d7b76b;object-fit:cover;background:#343027;display:block;margin:0 auto 4px}
+.avatar-pick{display:block;width:36px;height:36px;margin:0 auto 4px;position:relative;cursor:pointer}
+.avatar-pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.avatar-pick:after{content:"📷";position:absolute;bottom:-3px;right:-5px;background:#201b12;border-radius:50%;font-size:10px;padding:2px}
+.seat-points{color:#ffe6a0;font-weight:900}.center-zone{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54%;text-align:center}.midan-chip{font-size:9px;color:#f6dfa8;margin-bottom:5px}.midan-cards,.trick-zone{display:flex;justify-content:center;gap:4px;min-height:39px;flex-wrap:wrap}.card{width:31px;height:43px;border-radius:5px;background:#f8f3e7;color:#191919;border:1px solid #c8b98f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:900;box-shadow:0 2px 5px #0006;flex-shrink:0}.card.red{color:#b52626}.card.back{background:#172c4c url("assets/cards/card-back.jpg") center/cover no-repeat;border:2px solid #f0d995;color:transparent}.card.selected{transform:translateY(-8px);outline:2px solid #ffdf76}.trick-zone{margin-top:8px;min-height:47px}
+.voice-line{text-align:center;color:#f4d991;font-size:10px;min-height:20px;margin-top:5px}.msg-line{display:flex;justify-content:space-between;align-items:center;background:#1d1a14;border-radius:9px;padding:8px;margin-top:6px;font-size:10px}
+.bottom-deck{margin-top:10px;background:#1c1a15;border:1px solid #5a4625;border-radius:13px;padding:10px}.bid-grid,.suit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.bid-b,.suit-b{background:#332b1d;color:#f8e3b1;border:1px solid #85662f;border-radius:8px;padding:10px 4px;font-weight:900;font-size:12px}.bid-b.pass{background:#34312b;color:#ddd}.draft-area{margin-bottom:12px}.draft-row{display:flex;gap:5px;overflow-x:auto;padding:12px 2px 5px;min-height:64px}.draft-row .card{width:37px;height:52px}.player-hand{display:flex;justify-content:center;gap:4px;overflow-x:auto;padding:12px 2px 7px;min-height:74px}.player-hand .card{width:38px;height:55px;font-size:14px}.btn-throw{width:100%;padding:11px;border-radius:9px;background:linear-gradient(#e5c36e,#a7792e);color:#201708;font-size:11px;font-weight:900;margin-top:7px}.deck-foot{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}.btn-surrender{background:#762e2a;color:#ffe0d8;border-radius:9px;padding:10px;font-size:11px;font-weight:bold}.voice-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.v-chip{background:#29251e;color:#e7d5ad;border:1px solid #594729;border-radius:20px;padding:6px 9px;font-size:9px}
+#friendsListBox{display:grid;gap:7px;margin-top:8px}.friend-row{display:flex;align-items:center;justify-content:space-between;background:#181712;padding:8px;border-radius:8px;font-size:11px}.status-good{color:#6ee7a6}.status-wait{color:#f5ce79}
+@media(min-width:600px){.majlis-table{min-height:470px}.card{width:38px;height:51px}.player-hand .card{width:48px;height:66px}}
+
+/* تحسينات الواجهة الملكية للهاتف وترتيب مقاعد اللاعبين */
+.app-header{backdrop-filter:blur(12px);padding:11px 13px}
+.lobby-scroll{width:min(100%,560px);padding:13px 12px calc(96px + env(safe-area-inset-bottom))}
+.podium-card{background:linear-gradient(145deg,#302719,#17140f 72%);border-color:#92713a;box-shadow:0 10px 28px #0007}
+.podium-title{font-size:13px;letter-spacing:.1px}
+.pod-spot{border:1px solid #4c3b20;background:linear-gradient(160deg,#211d16,#14130f)}
+.tabs-bar{position:sticky;top:58px;z-index:5;padding:5px 0;background:#11100df2;scrollbar-width:none}
+.tab-b{flex:0 0 auto;padding:10px 13px;font-weight:800}
+.tier-card{min-height:82px;background:linear-gradient(115deg,#292318,#171511 75%);border-radius:14px;box-shadow:0 7px 18px #0005;transition:transform .15s ease}
+.tier-card:active,.btn-gold:active,.btn-act:active{transform:scale(.985)}
+.box-panel{background:linear-gradient(145deg,#282319,#171612);border-color:#594729}
+.footer-nav{padding-top:9px;box-shadow:0 -8px 24px #0007;backdrop-filter:blur(12px)}
+.footer-nav button{min-width:54px;font-weight:800}
+.play-screen{width:min(100%,650px);padding:9px 8px 25px}
+.majlis-table{min-height:430px;border-width:8px;border-radius:46% / 23%;background:radial-gradient(ellipse at center,#327354 0%,#1d5a40 48%,#103524 78%,#0b251b 100%);box-shadow:inset 0 0 0 3px #b18a48,inset 0 0 30px #071b12,0 12px 28px #0009}
+.seat-node{width:clamp(88px,27vw,112px);min-width:0;max-width:112px;padding:6px 4px 5px;border-radius:12px;background:linear-gradient(145deg,#211d16f5,#11110ff5);border:1px solid #b18a48;box-shadow:0 4px 12px #0009;transform-origin:center}
+.sn-0{bottom:7px;left:50%;transform:translateX(-50%)}
+.sn-1{top:43%;right:2%}
+.sn-2{top:9%;right:6%}
+.sn-3{top:9%;left:6%}
+.sn-4{top:43%;left:2%}
+.seat-avatar{width:33px;height:33px;border-width:2px;margin-bottom:3px}
+.avatar-fallback{display:grid;place-items:center;font-size:18px;color:#ffe6a0}
+.seat-topline{gap:4px;min-height:17px}
+.seat-name{font-size:10px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.seat-badge{font-size:7px;padding:2px 4px}
+.dealer-badge{background:#344b35;border-color:#91b77d;color:#efffe7}
+.bidder-badge{background:#79521e;border-color:#f3cf79;color:#fff0c4}
+.seat-stats{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:3px;font-size:9px;font-weight:900;white-space:nowrap}
+.seat-points{color:#ffe6a0}
+.seat-stars{color:#ffd66f}
+.seat-hand-count{font-size:8px;color:#c9bea7;margin-top:2px}
+.seat-active{outline:2px solid #ffe08a;box-shadow:0 0 0 3px #e7bc5b44,0 4px 13px #000a}
+.seat-human{border-color:#f0cf79}
+.center-zone{width:48%;max-width:250px}
+.midan-chip{font-weight:900;text-shadow:0 1px 3px #000}
+.midan-cards{gap:3px}
+.midan-cards .card{width:clamp(22px,6vw,31px);height:39px}
+.trick-zone{gap:3px}
+.bottom-deck{box-shadow:0 8px 20px #0005}
+.player-hand{gap:3px;scrollbar-width:thin}
+@media(max-width:380px){
+ .app-name{font-size:17px}.small-btn{padding:7px 8px;font-size:10px}
+ .majlis-table{min-height:405px}
+ .seat-node{width:88px;padding:5px 3px}
+ .seat-avatar{width:30px;height:30px}
+ .seat-name{font-size:9px}.seat-stats{font-size:8px;gap:4px}
+ .seat-badge{font-size:6px}
+ .center-zone{width:46%}
+ .midan-cards .card{width:22px;height:34px;font-size:11px}
+}
+@media(min-width:600px){
+ .majlis-table{min-height:490px}
+ .sn-2,.sn-3{top:9%}.sn-1,.sn-4{top:44%}
+ .seat-node{width:116px;max-width:116px}
+}
+
+
+/* إعادة بناء المجلس: عناصر مرسومة بـCSS وليست صورة خلفية، مع بقاء جميع عناصر اللعب الحقيقية */
+.play-screen{width:min(100%,720px);padding:10px 9px calc(30px + env(safe-area-inset-bottom));}
+.play-top{position:relative;overflow:hidden;min-height:48px;padding:10px 12px;border:1px solid #9b783d;border-radius:13px;background:linear-gradient(110deg,#21190f,#382918 48%,#17130e);box-shadow:inset 0 1px #ffffff18,0 5px 18px #0008;font-size:11px;}
+.play-top:after{content:"♛";position:absolute;left:12px;top:2px;font-size:34px;color:#d2ad5c22;pointer-events:none}
+.majlis-stage{margin-top:12px;}
+.majlis-table{isolation:isolate;min-height:clamp(420px,112vw,570px);border:10px solid #503318;border-radius:48% / 27%;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 45%,#397657 0%,#286447 38%,#17452f 69%,#0b2a1c 100%);box-shadow:inset 0 0 0 2px #e0bd70,inset 0 0 0 7px #654522,inset 0 0 36px #07170f,0 14px 32px #000b;}
+.majlis-table:before{content:"";position:absolute;z-index:0;inset:13px;border:2px solid #c59a4e;border-radius:48% / 27%;box-shadow:0 0 0 5px #e4c47718,inset 0 0 0 1px #f4d99555;pointer-events:none;}
+.majlis-table:after{content:"";position:absolute;z-index:0;inset:24px;border:1px dashed #e6c77a55;border-radius:48% / 27%;pointer-events:none;}
+.seat-node{width:clamp(91px,26vw,124px);max-width:124px;min-width:0;padding:7px 5px 6px;text-align:center;border:1px solid #c39a50;border-radius:14px;background:linear-gradient(155deg,#302719f7 0%,#17140ff7 70%,#0e0d0bf5 100%);box-shadow:inset 0 1px #fff2,0 5px 14px #000a;backdrop-filter:blur(5px);transition:box-shadow .18s,border-color .18s,transform .18s;}
+.sn-0{bottom:8px;left:50%;transform:translateX(-50%);}
+.sn-1{top:45%;right:2%;}
+.sn-2{top:7%;right:7%;}
+.sn-3{top:7%;left:7%;}
+.sn-4{top:45%;left:2%;}
+.seat-avatar{width:43px;height:43px;border:2px solid #e3c477;box-shadow:0 0 0 3px #4a351b,0 3px 8px #0009;margin:0 auto 5px;}
+.avatar-pick{width:43px;height:43px;margin:0 auto 5px;}
+.seat-name{font-size:10px;color:#ffe6a0;font-weight:900;text-shadow:0 1px 3px #000;}
+.seat-topline{gap:3px;min-height:17px;}
+.seat-badge{font-size:7px;padding:2px 4px;border-radius:5px;white-space:nowrap;}
+.seat-stats{display:flex;justify-content:center;gap:5px;margin-top:4px;font-size:9px;white-space:nowrap;}
+.seat-points{color:#f6dfaa}.seat-stars{color:#ffdb70}
+.seat-hand-count{font-size:8px;color:#d4c6a6;margin-top:3px;}
+.seat-mini-hand{height:17px;display:flex;justify-content:center;align-items:end;margin-top:3px;direction:ltr;}
+.seat-mini-hand i{display:block;width:12px;height:16px;margin-left:-4px;border:1px solid #e3c477;border-radius:3px;background:linear-gradient(135deg,#203c63,#101d34);box-shadow:0 1px 3px #0008;transform:rotate(-9deg);}
+.seat-mini-hand i:nth-child(2){transform:translateY(-2px);}.seat-mini-hand i:nth-child(3){transform:rotate(9deg)}
+.seat-active{border-color:#fff0a8;outline:2px solid #f5d47c;box-shadow:0 0 0 4px #e7bc5b44,0 0 22px #f5d47c66,0 5px 14px #000a;}
+.seat-human{border-color:#f2d58b;}
+.center-zone{width:52%;max-width:290px;z-index:1;padding:10px 6px;border:1px solid #d0a85b66;border-radius:18px;background:radial-gradient(ellipse,#0b291dbb,#0a2118a8 68%,transparent 100%);}
+.midan-chip{font-size:10px;font-weight:900;color:#ffedbd;text-shadow:0 2px 4px #000;margin-bottom:7px;}
+.midan-cards,.trick-zone{align-items:center;gap:4px;min-height:48px;}
+.midan-cards .card{width:clamp(22px,6vw,34px);height:45px;border-radius:5px;}
+.card{width:34px;height:47px;border:1px solid #d8cba8;border-radius:6px;background:linear-gradient(145deg,#fffdf5,#e9e0cb);box-shadow:0 3px 8px #0008,inset 0 0 0 1px #fff;font-family:Georgia,serif;font-size:15px;}
+.card small{font-size:12px;line-height:1.1}.card.red{color:#c1262d}.card.back{background:#142b4c url("assets/cards/card-back.jpg") center/cover no-repeat;border:2px solid #e4c477;}
+.trick-zone{margin-top:8px;min-height:60px;}
+.trick-zone .card{width:36px;height:49px;}
+.voice-line{color:#f6d98f;font-weight:800;text-shadow:0 1px 3px #000;margin-top:8px;}
+.msg-line{background:linear-gradient(90deg,#1a1711,#2a2115,#1a1711);border:1px solid #6b512b;border-radius:11px;padding:10px 11px;font-size:10px;box-shadow:0 4px 12px #0006;}
+.bottom-deck{margin-top:12px;padding:12px;border:1px solid #8a6934;border-radius:16px;background:linear-gradient(145deg,#292217,#15130f 72%);box-shadow:0 9px 22px #0007,inset 0 1px #fff1;}
+.player-hand{justify-content:center;gap:0;overflow-x:auto;overflow-y:visible;padding:17px 7px 10px;min-height:91px;direction:ltr;scrollbar-width:thin;}
+.player-hand>div{flex:0 0 auto;margin-left:-7px;transition:transform .15s;cursor:pointer;}
+.player-hand>div:first-child{margin-left:0}.player-hand>div:active{transform:translateY(-5px)}
+.player-hand .card{width:clamp(34px,9vw,49px);height:clamp(53px,14vw,70px);font-size:16px;border-radius:7px;}
+.card.selected{transform:translateY(-11px);outline:2px solid #ffe08a;box-shadow:0 5px 14px #0009,0 0 12px #ffdb70;}
+.bid-b,.suit-b{border:1px solid #9a773c;background:linear-gradient(145deg,#49371e,#282014);box-shadow:inset 0 1px #fff2,0 3px 7px #0005;}
+.btn-throw{background:linear-gradient(180deg,#ffe5a0,#c18d35);box-shadow:0 4px 10px #0006;border:1px solid #f4d58c;}
+.btn-surrender{border:1px solid #a94e43;}
+.v-chip{background:linear-gradient(145deg,#352a1a,#211a12);border-color:#755a30;}
+@media(max-width:390px){.majlis-table{min-height:420px;border-width:8px}.seat-node{width:88px;padding:5px 3px}.seat-avatar,.avatar-pick{width:36px;height:36px}.seat-avatar{width:36px;height:36px}.seat-name{font-size:9px}.seat-stats{font-size:8px;gap:3px}.seat-badge{font-size:6px}.center-zone{width:48%;padding:6px 3px}.midan-cards .card{width:22px;height:38px;font-size:12px}.trick-zone .card{width:29px;height:41px}.player-hand .card{width:34px;height:52px}}
+@media(min-width:600px){.majlis-table{min-height:560px}.seat-node{width:124px}.sn-1,.sn-4{top:44%}.sn-2,.sn-3{top:7%}.center-zone{width:50%}}
+
+
+/* تحسين وضوح أوراق الميدان وتصغير صور البروفايل دون تغيير ترتيب المجلس */
+.center-zone{width:68%;max-width:390px;padding:12px 8px;}
+.midan-cards{gap:7px;min-height:66px;flex-wrap:nowrap;}
+.midan-cards .card{width:clamp(34px,8vw,48px);height:60px;font-size:17px;border-radius:7px;}
+.midan-cards .card small{font-size:14px;}
+.trick-zone{gap:7px;min-height:66px;}
+.trick-zone .card{width:40px;height:54px;font-size:16px;}
+.seat-avatar,.avatar-pick{width:32px;height:32px;}
+.seat-avatar{margin-bottom:3px;}
+.avatar-pick{margin-bottom:3px;}
+@media(max-width:390px){
+ .center-zone{width:68%;padding:9px 5px;}
+ .midan-cards{gap:5px;min-height:58px;}
+ .midan-cards .card{width:clamp(30px,8vw,36px);height:50px;font-size:14px;}
+ .midan-cards .card small{font-size:11px;}
+ .trick-zone .card{width:34px;height:46px;}
+ .seat-avatar,.avatar-pick{width:28px;height:28px;}
+}
+
+
+/* ضبط نهائي للمجلس: بطاقات اللاعبين لا تتداخل مع أوراق اللعب */
+@media (max-width: 599px){
+ .majlis-table{min-height:440px;border-width:7px;border-radius:44% / 22%;}
+ .seat-node{width:76px;max-width:76px;padding:3px 2px 4px;border-radius:8px;min-height:0;backdrop-filter:none;}
+ .sn-0{bottom:5px;left:50%;transform:translateX(-50%)}
+ .sn-1{top:43%;right:1%;}
+ .sn-2{top:5%;right:5%;}
+ .sn-3{top:5%;left:5%;}
+ .sn-4{top:43%;left:1%;}
+ .seat-avatar,.avatar-pick{width:24px!important;height:24px!important;margin:0 auto 1px!important;border-width:1px!important;box-shadow:0 1px 3px #0008!important;}
+ .avatar-pick:after{font-size:7px;padding:1px;right:-3px;bottom:-2px;}
+ .seat-name{font-size:8px;line-height:1.25;}
+ .seat-topline{gap:2px;min-height:12px;}
+ .seat-badge{font-size:6px;padding:1px 2px;border-radius:3px;}
+ .seat-stats{gap:3px;margin-top:1px;font-size:7px;line-height:1.2;}
+ .seat-points,.seat-stars{font-size:7px;}
+ .seat-hand-count{font-size:6px;margin-top:1px;}
+ .seat-mini-hand{height:10px;margin-top:1px;}
+ .seat-mini-hand i{width:7px;height:10px;margin-left:-3px;border-radius:2px;}
+ .center-zone{width:58%;max-width:none;top:49%;padding:6px 3px;border-radius:10px;background:#09251be0;}
+ .midan-chip{font-size:8px;margin-bottom:3px;}
+ .midan-cards{gap:3px;min-height:43px;flex-wrap:nowrap;}
+ .midan-cards .card{width:clamp(25px,7.5vw,30px);height:41px;font-size:12px;border-radius:4px;}
+ .midan-cards .card small{font-size:9px;}
+ .trick-zone{width:100%;gap:2px;min-height:48px;margin-top:4px;flex-wrap:nowrap;justify-content:center;}
+ .trick-zone>div{flex:0 1 20%;min-width:0;}
+ .trick-zone .card{width:27px;height:37px;font-size:11px;margin:auto;border-radius:4px;}
+ .trick-zone>div>div{font-size:6px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+ .seat-active{outline:1px solid #ffe08a;box-shadow:0 0 0 2px #e7bc5b33,0 2px 6px #0008;}
+}
+@media (max-width:380px){
+ .majlis-table{min-height:420px;}
+ .seat-node{width:70px;max-width:70px;padding:3px 1px;}
+ .center-zone{width:58%;}
+ .midan-cards .card{width:25px;height:38px;font-size:11px;}
+ .trick-zone .card{width:24px;height:34px;font-size:10px;}
+}
+@media (min-width:600px){
+ .seat-node{width:94px;max-width:94px;padding:5px 3px;}
+ .seat-avatar,.avatar-pick{width:30px;height:30px;}
+ .seat-stats{font-size:8px;gap:4px;}
+ .center-zone{width:58%;max-width:360px;}
+ .midan-cards .card{width:36px;height:49px;}
+ .trick-zone .card{width:31px;height:42px;}
+}
+
+
+/* طلب المستخدم: أوراق ميدان أكبر، وأوراق الأكلة تتوزع كقوس دائري مع ظهور كل ورقة */
+.center-zone{width:78%;max-width:430px;top:49%;padding:10px 7px 8px;z-index:1;}
+.midan-cards{display:flex;justify-content:center;align-items:center;gap:6px;min-height:88px;flex-wrap:nowrap;overflow:visible;}
+.midan-cards .card{width:clamp(39px,11vw,57px);height:clamp(60px,17vw,79px);font-size:19px;border-radius:7px;box-shadow:0 4px 10px #000b;}
+.midan-cards .card small{font-size:15px;}
+.trick-zone{position:relative;display:block;width:100%;height:142px;min-height:142px;margin:4px auto 0;overflow:visible;}
+.trick-played{position:absolute;width:48px;height:68px;text-align:center;transform-origin:50% 85%;z-index:2;}
+.trick-played .card{width:46px;height:63px;margin:0 auto;border-radius:6px;font-size:17px;box-shadow:0 4px 10px #000b;}
+.trick-played .card small{font-size:13px;}
+.trick-player-name{position:absolute;top:-13px;left:50%;transform:translateX(-50%);max-width:68px;padding:1px 4px;border-radius:5px;background:#111d;color:#ffe6a0;font-size:8px;white-space:nowrap;z-index:4;}
+/* توزيع دائري/قوسي متداخل: تبقى زوايا وأرقام كل ورقة ظاهرة */
+.trick-played-0{left:39%;top:1px;transform:rotate(-9deg);z-index:3;}
+.trick-played-1{left:59%;top:24px;transform:rotate(5deg);z-index:4;}
+.trick-played-2{left:51%;top:70px;transform:rotate(11deg);z-index:5;}
+.trick-played-3{left:27%;top:70px;transform:rotate(-11deg);z-index:5;}
+.trick-played-4{left:17%;top:24px;transform:rotate(-5deg);z-index:4;}
+@media(max-width:390px){
+ .center-zone{width:80%;padding:8px 4px 6px;}
+ .midan-cards{gap:4px;min-height:78px;}
+ .midan-cards .card{width:clamp(38px,11.5vw,45px);height:60px;font-size:16px;}
+ .midan-cards .card small{font-size:12px;}
+ .trick-zone{height:132px;min-height:132px;}
+ .trick-played{width:43px;height:61px;}
+ .trick-played .card{width:42px;height:58px;font-size:15px;}
+ .trick-played .card small{font-size:11px;}
+ .trick-played-0{left:39%;top:1px;}
+ .trick-played-1{left:60%;top:22px;}
+ .trick-played-2{left:51%;top:65px;}
+ .trick-played-3{left:27%;top:65px;}
+ .trick-played-4{left:17%;top:22px;}
+}
+@media(max-width:340px){
+ .center-zone{width:84%;}
+ .midan-cards{gap:3px;}
+ .midan-cards .card{width:39px;height:57px;}
+ .trick-played-1{left:61%;}.trick-played-4{left:15%;}
+}
+
+
+/* خمس أوراق منفصلة في مركز الميدان، باتجاهات متعاكسة نحو مقاعد اللاعبين */
+.trick-zone{position:relative!important;display:block!important;width:100%!important;height:174px!important;min-height:174px!important;margin:4px auto 0!important;overflow:visible!important;}
+.trick-played{position:absolute!important;width:48px!important;height:68px!important;text-align:center!important;transform-origin:50% 50%!important;z-index:3!important;}
+.trick-played .card{width:43px!important;height:59px!important;margin:0 auto!important;font-size:16px!important;border-radius:6px!important;box-shadow:0 4px 10px #000c!important;}
+.trick-played .card small{font-size:12px!important;}
+.trick-player-name{top:-14px!important;left:50%!important;transform:translateX(-50%)!important;font-size:8px!important;}
+/* كل ورقة لها مساحة مستقلة حول مركز الطاولة: أسفل، يمين، أعلى يمين، أعلى يسار، يسار */
+.trick-seat-0{left:50%!important;top:82%!important;transform:translate(-50%,-50%) rotate(180deg)!important;}
+.trick-seat-1{left:82%!important;top:58%!important;transform:translate(-50%,-50%) rotate(90deg)!important;}
+.trick-seat-2{left:67%!important;top:18%!important;transform:translate(-50%,-50%) rotate(180deg)!important;}
+.trick-seat-3{left:33%!important;top:18%!important;transform:translate(-50%,-50%) rotate(180deg)!important;}
+.trick-seat-4{left:18%!important;top:58%!important;transform:translate(-50%,-50%) rotate(-90deg)!important;}
+@media(max-width:390px){
+ .center-zone{width:90%!important;max-width:none!important;}
+ .trick-zone{height:166px!important;min-height:166px!important;}
+ .trick-played{width:44px!important;height:62px!important;}
+ .trick-played .card{width:38px!important;height:53px!important;font-size:14px!important;}
+ .trick-played .card small{font-size:10px!important;}
+ .trick-seat-0{left:50%!important;top:82%!important;}
+ .trick-seat-1{left:84%!important;top:58%!important;}
+ .trick-seat-2{left:68%!important;top:18%!important;}
+ .trick-seat-3{left:32%!important;top:18%!important;}
+ .trick-seat-4{left:16%!important;top:58%!important;}
+}
+
+</style>
+</head>
+<body>
+<header class="app-header">
+ <div class="brand"><div class="crown">♛</div><div><div class="app-name">التورب الملكي</div><div class="sub-name">TURUB • مجلسك الملكي للورق</div></div></div>
+ <div class="header-actions"><button class="small-btn" onclick="toggleMusic()">🎼 كلاسيك</button><button class="small-btn" onclick="toggleVoice()">🎙️ صوت</button><span class="coin-pill">🪙 <span id="coinLbl">15,000</span></span></div>
+</header>
+<main id="lobbyScreen" class="lobby-scroll">
+ <section class="lobby-art-card" aria-label="التصميم المرجعي للتورب الملكي"><img src="assets/reference/lobby-design-reference.png" alt="التصميم المرجعي للواجهة الملكية للتورب"></section>
+ <section class="podium-card"><div class="podium-title">👑 متصدرو اليوم بالنجوم (المركز 1 • 2 • 3)</div><div class="podium-grid">
+ <div class="pod-spot"><div class="pod-av">2</div><div class="pod-name">راشد</div><div class="pod-stars">⭐ 148 نجمة</div></div>
+ <div class="pod-spot rank1"><div class="pod-av" style="border-color:#fde68a;">1</div><div class="pod-name">أبو فهد</div><div class="pod-stars">👑 ⭐ 215 نجمة</div></div>
+ <div class="pod-spot"><div class="pod-av">3</div><div class="pod-name">فهد</div><div class="pod-stars">⭐ 122 نجمة</div></div>
+ </div></section>
+ <div class="tabs-bar">
+ <button class="tab-b active" data-tab="stages" onclick="switchTab('stages')">المراحل</button><button class="tab-b" data-tab="friends" onclick="switchTab('friends')">الأصدقاء</button><button class="tab-b" data-tab="quests" onclick="switchTab('quests')">المهام</button><button class="tab-b" data-tab="store" onclick="switchTab('store')">المتجر</button><button class="tab-b" data-tab="tournaments" onclick="switchTab('tournaments')">البطولات</button>
+ </div>
+ <section id="sec-stages" class="lobby-tab-sec">
+ <div class="tier-card tier-beginner" onclick="enterStage('مبتدئ',5000,3000)"><div class="tier-head"><span class="tier-name">مبتدئ</span><span class="tier-entry">الدخول: 5,000 كونز</span></div><div class="tier-foot"><span>الفائز بـ 5 نجوم يأخذ من كل لاعب 3,000 كونز</span><span>دخول ▶</span></div></div>
+ <div class="tier-card tier-medium" onclick="enterStage('متوسط',25000,15000)"><div class="tier-head"><span class="tier-name">متوسط</span><span class="tier-entry">الدخول: 25,000 كونز</span></div><div class="tier-foot"><span>الفائز بـ 5 نجوم يأخذ من كل لاعب 15,000 كونز</span><span>دخول ▶</span></div></div>
+ <div class="tier-card tier-pro" onclick="enterStage('محترف',40000,30000)"><div class="tier-head"><span class="tier-name">محترف</span><span class="tier-entry">الدخول: 40,000 كونز</span></div><div class="tier-foot"><span>الفائز بـ 5 نجوم يأخذ من كل لاعب 30,000 كونز</span><span>دخول ▶</span></div></div>
+ <div class="tier-card tier-private" onclick="startPrivateFriendsTable()"><div class="tier-head"><span class="tier-name">🔒 طاولة خاصة للأصدقاء</span><span class="tier-entry">مجلس خاص</span></div><div class="tier-foot"><span>العب مع أصدقائك المضافين في طاولة خاصة</span><span>تفعيل ▶</span></div></div>
+ </section>
+ <section id="sec-friends" class="lobby-tab-sec hidden"><div class="box-panel"><div class="row-flex"><b style="color:var(--gold2)">🔒 تفعيل طاولة خاصة للأصدقاء</b><span id="friendsCountBadge" class="tier-entry">0 صديق</span></div><p class="muted-txt">اختر أصدقاءك لبدء جلسة خاصة معاً في مجلس الأصدقاء.</p><button class="btn-gold" onclick="startPrivateFriendsTable()">تفعيل طاولة خاصة واللعب مع الأصدقاء</button></div><div class="box-panel"><b style="color:var(--gold2);font-size:12px">👥 أصدقاؤك واللاعبون المتاحون</b><div id="friendsListBox"></div></div></section>
+ <section id="sec-quests" class="lobby-tab-sec hidden"><div class="box-panel wheel-center"><b style="color:var(--gold2);font-size:12px">🎡 عجلة الحظ اليومية (محاولة واحدة يومياً)</b><div class="wheel-arrow">▼</div><div id="wheelDisc" class="wheel-ring"><div class="wheel-slices-labels"><span class="sl sl-1">100</span><span class="sl sl-2">500</span><span class="sl sl-3">1000</span><span class="sl sl-4">2000</span><span class="sl sl-5">5000</span><span class="sl sl-6">10000</span></div><div class="wheel-hub">حظ التورب</div></div><p id="wheelMsg" class="muted-txt">الجوائز: 100 • 500 • 1000 • 2000 • 5000 • 10000 كونز</p><button id="spinBtn" class="btn-gold" onclick="spinSixWheel()">لف العجلة اليومية</button></div><div class="box-panel row-flex"><div><b style="font-size:12px">مكافأة الجلسة اليومية</b><div class="muted-txt">جائزة: +5,000 كونز</div></div><button id="qBtnA" class="btn-act" onclick="claimTask('qBtnA',5000)">استلام</button></div></section>
+ <section id="sec-store" class="lobby-tab-sec hidden"><div class="box-panel row-flex"><div><b style="font-size:12px">شحن +50,000 كونز</b><div class="muted-txt">إضافة تجريبية محلية وليست عملية دفع حقيقية</div></div><button class="btn-act" onclick="addCoins(50000)">إضافة</button></div><div class="box-panel row-flex"><div><b style="font-size:12px">بطاقة شرف النجوم (4,000)</b><div class="muted-txt">تفعيل شارة المجلس</div></div><button class="btn-act" onclick="spendCoins(4000)">شراء</button></div></section>
+ <section id="sec-tournaments" class="lobby-tab-sec hidden"><div class="box-panel"><div class="row-flex"><b style="color:var(--gold2)">🏆 كأس ليالي طرب الكبرى</b><span class="status-good">مفتوح</span></div><p class="muted-txt">النجمة تُمنح عند استكمال نقاط المبايعة؛ وأول من يجمع 5 نجوم يحسم المرحلة.</p><button class="btn-gold" onclick="enterStage('محترف',40000,30000)">دخول بطولة المحترفين</button></div></section>
+</main>
+<section id="searchScreen" class="lobby-scroll hidden"><div class="row-flex"><span id="mmStageBadge" class="tier-entry">مرحلة مبتدئ</span><button class="btn-act" onclick="cancelSearch()">إلغاء</button></div><h2 id="mmTitle" class="app-name">جاري البحث عن اللاعبين...</h2><p id="mmSub" class="muted-txt">يتم تجهيز 5 مقاعد للعب بعكس عقارب الساعة.</p><div id="mmSeats"></div></section>
+<section id="gameScreen" class="play-screen hidden">
+ <div class="play-top"><div>المرحلة: <b id="stageLbl">-</b> | الحكم: <b id="trumpLbl">-</b> | السوم: <b id="bidLbl">-</b></div><div class="clock-pill">⏱ <span id="clockLbl">10s</span></div></div>
+ <div class="majlis-stage"><div class="majlis-table"><div id="sn0" class="seat-node sn-0"></div><div id="sn1" class="seat-node sn-1"></div><div id="sn2" class="seat-node sn-2"></div><div id="sn3" class="seat-node sn-3"></div><div id="sn4" class="seat-node sn-4"></div><div class="center-zone"><div id="midanStatus" class="midan-chip">أوراق الميدان (5 مقلوبة)</div><div id="midanCards" class="midan-cards"></div><div id="trickCards" class="trick-zone"></div></div></div><div id="voiceBanner" class="voice-line">🎙️ السلام عليكم</div><div class="msg-line"><span id="statusMsg">بدأت المبايعة...</span><span id="roundTrickLbl" style="color:var(--gold2);font-weight:900">لفة 1/8</span></div></div>
+ <div class="bottom-deck">
+ <div id="bidPanel" class="hidden"><div class="row-flex"><b style="color:var(--gold2);font-size:11px">المبايعة (15 ثانية)</b><span id="bidTurnTxt" class="muted-txt"></span></div><div class="bid-grid"><button class="bid-b" onclick="placeBid(125,'125')">125</button><button class="bid-b" onclick="placeBid(130,'130')">130</button><button class="bid-b" onclick="placeBid(135,'135')">135</button><button class="bid-b" onclick="placeBid(140,'140')">140</button><button class="bid-b" onclick="placeBid(145,'145')">145</button><button class="bid-b" onclick="placeBid(150,'150')">150</button><button class="bid-b" onclick="placeBid(187,'187')">187</button><button class="bid-b pass" onclick="passBid()">مع الباب</button></div></div>
+ <div id="draftPanel" class="draft-area hidden"><div class="row-flex"><b style="color:var(--gold2);font-size:11px">اختر 4 أوراق لإخراجها وتوزيعها</b><span id="draftCount">0 / 4</span><span id="draftClock" class="status-wait">15ث</span></div><div id="draftCards" class="draft-row"></div><button id="confirmDraft" class="btn-throw" disabled onclick="applyDraft()">تأكيد التوزيع</button></div>
+ <div id="trumpPanel" class="hidden"><b style="color:var(--gold2);font-size:11px">حدد وأعلن نوع الحكم</b><div class="suit-grid"><button class="suit-b" onclick="pickTrump('♣️','شيريا')">♣️ شيريا</button><button class="suit-b" onclick="pickTrump('♠️','سبيت')">♠️ سبيت</button><button class="suit-b" onclick="pickTrump('♦️','ديمن')">♦️ ديمن</button><button class="suit-b" onclick="pickTrump('♥️','هاص')">♥️ هاص</button></div></div>
+ <div id="handSection"><div class="row-flex"><b style="color:var(--gold2);font-size:11px">أوراقك (<span id="handNum">0</span>/8)</b><span id="handHint" class="muted-txt">بانتظار الدور...</span></div><div id="handCards" class="player-hand"></div></div>
+ <div class="voice-chips"><button class="v-chip" onclick="sayPhrase('الله عليك')">الله عليك</button><button class="v-chip" onclick="sayPhrase('يا فنان')">يا فنان</button><button class="v-chip" onclick="sayPhrase('سرّع اللعب')">سرّع اللعب</button><button class="v-chip" onclick="sayPhrase('أنت غشيم')">أنت غشيم</button><button class="v-chip" onclick="sayPhrase('صحصح يا خوي')">صحصح يا خوي</button><button class="v-chip" onclick="sayPhrase('كفو')">كفو</button><button class="v-chip" onclick="sayPhrase('السلام عليكم')">السلام عليكم</button><button class="v-chip" onclick="sayPhrase('وعليكم السلام')">وعليكم السلام</button><button class="v-chip" onclick="sayPhrase('وتسلم ليا')">وتسلم ليا</button></div>
+ <div class="deck-foot"><button id="throwBtn" class="btn-throw" disabled onclick="throwCard()">رمي الورقة المحددة</button><button class="btn-surrender" onclick="requestSurrender()">إعلان استسلام</button></div>
+ </div>
+</section>
+<nav id="bottomNav" class="footer-nav"><button id="fn-stages" class="active" onclick="openView('lobby');switchTab('stages')">المراحل</button><button id="fn-friends" onclick="openView('lobby');switchTab('friends')">الأصدقاء</button><button id="fn-quests" onclick="openView('lobby');switchTab('quests')">المهام</button><button id="fn-store" onclick="openView('lobby');switchTab('store')">المتجر</button><button id="fn-tournaments" onclick="openView('lobby');switchTab('tournaments')">البطولات</button></nav>
+<script>
+"use strict";
+/* نسخة محلية تجريبية: قواعد الجولة محفوظة كما وردت في مواصفات صاحب اللعبة. */
+const RULES={HUMAN_TURN_SEC:15,BOT_TURN_SEC:5,DRAFT_SEC:15,TARGET_STARS:5,TOTAL_TRICKS:8,DEAL_PER_PLAYER:7,FINAL_HAND_SIZE:8,MIDAN_COUNT:5,DRAFT_OUT_COUNT:4};
+const SUITS=[{s:"♣️",n:"شيريا"},{s:"♠️",n:"سبيت"},{s:"♦️",n:"ديمن"},{s:"♥️",n:"هاص"}];
+const RANKS=["2","A","K","Q","J","10","9","8","7","6"];
+const STRENGTH={"2":10,"A":9,"K":8,"Q":7,"J":6,"10":5,"9":4,"8":3,"7":2,"6":1};
+const POINTS={"2":10,"A":11,"K":4,"Q":4,"J":4,"10":10,"9":0,"8":0,"7":0,"6":0};
+const BOT_NAMES=["مازن","آدم","ليلى","راشد"];
+let coins=Number(localStorage.getItem("turub_coins")||15000),players=[],deck=[],midan=[],selectedDraft=[],selectedCard=null;
+let stageName="",entryFee=0,winPerPlayer=0,dealer=0,bidTurn=0,bidder=null,currentBid=0,passes=0,trump=null,trumpName="-",phase="idle",trickNo=0,trick=[],leadSuit=null,turn=0,roundTimer=null,draftTimer=null,clock=15,draftClock=15,gameOver=false,voiceOn=true,musicOn=false,audioCtx=null,roundWinner=null,privateMode=false;
+function save(){localStorage.setItem("turub_coins",String(coins));updateCoins()}
+function updateCoins(){document.getElementById("coinLbl").textContent=coins.toLocaleString("en-US")}
+function setPlayerAvatar(index,input){
+ const file=input.files&&input.files[0];
+ if(!file)return;
+ if(!file.type.startsWith("image/")){alert("اختر صورة بصيغة صورة.");return}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const image=new Image();
+  image.onload=()=>{
+   const max=180,scale=Math.min(1,max/Math.max(image.width,image.height));
+   const canvas=document.createElement("canvas");
+   canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);
+   canvas.getContext("2d").drawImage(image,0,0,canvas.width,canvas.height);
+   const data=canvas.toDataURL("image/jpeg",0.72);
+   players[index].avatar=data;
+   try{localStorage.setItem("turub_avatar_"+index,data)}catch(e){}
+   renderAll();
+  };
+  image.src=reader.result;
+ };
+ reader.readAsDataURL(file);
+}
+
+function openView(v){["lobbyScreen","searchScreen","gameScreen"].forEach(id=>document.getElementById(id).classList.add("hidden"));document.getElementById(v==="game"?"gameScreen":v==="search"?"searchScreen":"lobbyScreen").classList.remove("hidden");document.getElementById("bottomNav").classList.toggle("hidden",v!=="lobby")}
+function switchTab(tab){document.querySelectorAll(".lobby-tab-sec").forEach(x=>x.classList.add("hidden"));document.getElementById("sec-"+tab).classList.remove("hidden");document.querySelectorAll(".tab-b").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));document.querySelectorAll("#bottomNav button").forEach(x=>x.classList.remove("active"));let b=document.getElementById("fn-"+tab);if(b)b.classList.add("active")}
+function enterStage(name,fee,reward){if(coins<fee){alert("رصيدك غير كافٍ لدخول هذه المرحلة.");return}stageName=name;entryFee=fee;winPerPlayer=reward;coins-=fee;save();privateMode=false;startSearch()}
+function startPrivateFriendsTable(){stageName="طاولة خاصة";entryFee=0;winPerPlayer=0;privateMode=true;startSearch()}
+function startSearch(){openView("search");document.getElementById("mmStageBadge").textContent="مرحلة "+stageName;document.getElementById("mmTitle").textContent="جاري تجهيز مجلس من خمسة لاعبين";document.getElementById("mmSeats").innerHTML=Array.from({length:5},(_,i)=>`<div class="friend-row">المقعد ${i+1}<span class="status-wait">${i===0?"أنت":"جاري البحث..."}</span></div>`).join("");setTimeout(()=>{if(!document.getElementById("searchScreen").classList.contains("hidden"))startGame()},1300)}
+function cancelSearch(){if(entryFee&&!privateMode){coins+=entryFee;save()}openView("lobby")}
+function buildDeck(){let d=[];for(const suit of SUITS)for(const rank of RANKS)d.push({suit:suit.s,rank,id:suit.s+rank});return shuffle(d)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startGame(){clearInterval(roundTimer);clearTimeout(roundTimer);clearInterval(draftTimer);players=Array.from({length:5},(_,i)=>({id:i,name:i===0?"أنت":BOT_NAMES[(i-1)%BOT_NAMES.length],stars:0,roundPoints:0,hand:[],isHuman:i===0,avatar:localStorage.getItem("turub_avatar_"+i)||""}));deck=buildDeck();midan=[];for(let i=0;i<5;i++)midan.push(deck.pop());players.forEach(p=>{for(let j=0;j<7;j++)p.hand.push(deck.pop());sortHand(p.hand)});dealer=(dealer+1)%5;bidTurn=(dealer+1)%5;bidder=null;currentBid=0;passes=0;trump=null;trumpName="-";trickNo=0;trick=[];phase="bidding";gameOver=false;selectedDraft=[];selectedCard=null;document.getElementById("stageLbl").textContent=stageName;document.getElementById("trumpLbl").textContent="-";document.getElementById("bidLbl").textContent="-";document.getElementById("midanStatus").textContent="أوراق الميدان (5 مقلوبة)";document.getElementById("midanCards").innerHTML=midan.map(()=>cardHTML(null,true)).join("");document.getElementById("statusMsg").textContent="بدأت المبايعة بعد الموزّع بعكس اتجاه الساعة...";openView("game");renderAll();advanceBidding()}
+function cardHTML(c,back=false,extra=""){if(back)return `<div class="card back ${extra}">▧</div>`;let red=c.suit==="♥️"||c.suit==="♦️";return `<div class="card ${red?"red":""} ${extra}">${c.rank}<small>${c.suit}</small></div>`}
+function renderAll(){
+ players.forEach((p,i)=>{
+  let el=document.getElementById("sn"+i);
+  let badges=(i===dealer?'<span class="seat-badge dealer-badge">الموزّع</span>':"")+(i===bidder?'<span class="seat-badge bidder-badge">المبايع</span>':"");
+  let avatar=p.avatar||`assets/players/player-${i+1}.jpg`;
+  let avatarView=`<img class="seat-avatar" src="${avatar}" alt="صورة ${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"> <span class="seat-avatar avatar-fallback" style="display:none">${p.name.slice(0,1)}</span>`;
+  el.innerHTML=`<label class="avatar-pick" title="اختر صورة اللاعب">${avatarView}<input type="file" accept="image/*" aria-label="رفع صورة ${p.name}" onchange="setPlayerAvatar(${i},this)"></label>
+   <div class="seat-topline"><span class="seat-name">${p.name}</span>${badges}</div>
+   <div class="seat-stats"><span class="seat-points">${p.roundPoints||0} نقطة</span><span class="seat-stars">⭐ ${p.stars}</span></div>
+   <div class="seat-hand-count">${p.hand.length} أوراق</div><div class="seat-mini-hand" aria-hidden="true"><i></i><i></i><i></i></div>`;
+  el.classList.toggle("seat-active",i===turn||i===bidTurn);
+  el.classList.toggle("seat-human",!!p.isHuman);
+ });
+ document.getElementById("handNum").textContent=players[0]?.hand.length||0;
+ renderHand();
+ document.getElementById("bidLbl").textContent=currentBid||"-";
+ document.getElementById("trumpLbl").textContent=trumpName;
+ document.getElementById("roundTrickLbl").textContent=`لفة ${Math.min(trickNo+1,8)}/8`;
+ document.getElementById("trickCards").innerHTML=trick.map((t,i)=>`<div class="trick-played trick-seat-${t.player}" style="--seat-name:${JSON.stringify(players[t.player].name)}">${cardHTML(t.card)}<div class="trick-player-name">${players[t.player].name}</div></div>`).join("");
+}
+function renderHand(){let hand=players[0]?.hand||[];sortHand(hand);document.getElementById("handCards").innerHTML=hand.map((c,i)=>`<div onclick="selectCard(${i})">${cardHTML(c,false,selectedCard===i?"selected":"")}</div>`).join("");document.getElementById("throwBtn").disabled=selectedCard===null||phase!=="playing"||turn!==0}
+function setPanel(id,on){document.getElementById(id).classList.toggle("hidden",!on)}
+function advanceBidding(){if(gameOver||phase!=="bidding")return;setPanel("bidPanel",bidTurn===0);setPanel("draftPanel",false);setPanel("trumpPanel",false);document.getElementById("bidTurnTxt").textContent=players[bidTurn].name+" يزايد";document.getElementById("statusMsg").textContent="دور المبايعة: "+players[bidTurn].name;renderAll();if(bidTurn!==0){clearInterval(roundTimer);roundTimer=setTimeout(botBid,RULES.BOT_TURN_SEC*1000)}else{startClock(()=>{if(bidder===null&&bidTurn===((dealer+1)%5))placeBid(125,"125");else passBid()})}}
+function startClock(onEnd){clearInterval(roundTimer);clock=RULES.HUMAN_TURN_SEC;document.getElementById("clockLbl").textContent=clock+"s";roundTimer=setInterval(()=>{clock--;document.getElementById("clockLbl").textContent=clock+"s";if(clock<=0){clearInterval(roundTimer);onEnd()}},1000)}
+function placeBid(value){if(phase!=="bidding"||bidTurn!==0)return;if(bidder!==null&&value<=currentBid){alert("يجب أن تكون المزايدة أعلى من السوم الحالي.");return}if(value!==125&&value!==130&&value!==135&&value!==140&&value!==145&&value!==150&&value!==187)return;if(bidder===null&&value!==125&&value!==187){alert("تبدأ المزايدة من 125.");return}clearInterval(roundTimer);bidder=0;currentBid=value;passes=0;document.getElementById("statusMsg").textContent="أنت صاحب المبايعة: "+value;if(value===187){finishBidding()}else{bidTurn=(bidTurn+1)%5;advanceBidding()}}
+function passBid(){if(phase!=="bidding"||bidTurn!==0)return;clearInterval(roundTimer);if(bidder===null){placeBid(125,"125");return}passes++;if(passes>=4){finishBidding();return}bidTurn=(bidTurn+1)%5;while(bidTurn===bidder)bidTurn=(bidTurn+1)%5;advanceBidding()}
+function botBid(){if(phase!=="bidding")return;let first=bidder===null;let chance=Math.random();if(first){bidder=bidTurn;currentBid=125;passes=0;document.getElementById("statusMsg").textContent=players[bidder].name+" بدأ المبايعة بـ125";}else if(chance<.23&&currentBid<150){let next=[125,130,135,140,145,150].find(x=>x>currentBid);if(next){bidder=bidTurn;currentBid=next;passes=0;document.getElementById("statusMsg").textContent=players[bidder].name+" زاد المبايعة إلى "+next}else passes++}else passes++;if(currentBid===187){finishBidding();return}if(passes>=4){finishBidding();return}bidTurn=(bidTurn+1)%5;while(bidTurn===bidder)bidTurn=(bidTurn+1)%5;advanceBidding()}
+function finishBidding(){
+ clearInterval(roundTimer);
+ if(bidder===null){bidder=(dealer+1)%5;currentBid=125}
+ document.getElementById("bidLbl").textContent=currentBid;
+ document.getElementById("statusMsg").textContent=players[bidder].name+" صاحب المبايعة بـ"+currentBid;
+ // تنتقل أوراق الميدان الخمس إلى يد المبايع فوراً؛ لا تبقى أي أوراق مقلوبة أو مكشوفة على الطاولة.
+ players[bidder].hand.push(...midan);
+ midan=[];
+ document.getElementById("midanCards").innerHTML="";
+ document.getElementById("midanStatus").textContent="أخذ المبايع أوراق الميدان الخمس";
+ phase="draft";selectedDraft=[];
+ if(bidder===0){setPanel("bidPanel",false);setPanel("draftPanel",true);startDraftClock();renderDraft()}
+ else{setPanel("bidPanel",false);setPanel("draftPanel",false);setTimeout(botDraft,900)}
+ renderAll()
+}
+function startDraftClock(){clearInterval(draftTimer);draftClock=RULES.DRAFT_SEC;const label=document.getElementById("draftClock");if(label)label.textContent=draftClock+"ث";draftTimer=setInterval(()=>{draftClock--;if(label)label.textContent=Math.max(0,draftClock)+"ث";if(draftClock<=0){clearInterval(draftTimer);document.getElementById("statusMsg").textContent="انتهى وقت الاختيار؛ أكمل تحديد أوراقك وأكد التوزيع يدوياً";}},1000)}
+function sortHand(hand){const order=SUITS.map(x=>x.s);hand.sort((a,b)=>order.indexOf(a.suit)-order.indexOf(b.suit)||STRENGTH[b.rank]-STRENGTH[a.rank]);return hand}
+function renderDraft(){let hand=players[0].hand;document.getElementById("draftCards").innerHTML=hand.map((c,i)=>`<div onclick="toggleDraft(${i})">${cardHTML(c,false,selectedDraft.includes(i)?"selected":"")}</div>`).join("");document.getElementById("draftCount").textContent=selectedDraft.length+" / 4";document.getElementById("confirmDraft").disabled=selectedDraft.length!==4}
+function toggleDraft(i){if(phase!=="draft"||bidder!==0)return;let k=selectedDraft.indexOf(i);if(k>=0)selectedDraft.splice(k,1);else if(selectedDraft.length<4)selectedDraft.push(i);renderDraft()}
+function applyDraft(){if(selectedDraft.length!==4)return;clearInterval(draftTimer);let out=selectedDraft.map(i=>players[0].hand[i]);players[0].hand=players[0].hand.filter((_,i)=>!selectedDraft.includes(i));out.forEach((c,i)=>players[(bidder+1+i)%5].hand.push(c));players.forEach(p=>sortHand(p.hand));selectedDraft=[];setPanel("draftPanel",false);setPanel("trumpPanel",true);document.getElementById("statusMsg").textContent="اختر نوع الحكم";renderAll()}
+function botDraft(){let hand=players[bidder].hand;let sorted=[...hand].sort((a,b)=>STRENGTH[a.rank]-STRENGTH[b.rank]);let out=sorted.slice(0,4);players[bidder].hand=hand.filter(c=>!out.includes(c));out.forEach((c,i)=>players[(bidder+1+i)%5].hand.push(c));players.forEach(p=>sortHand(p.hand));setPanel("trumpPanel",false);phase="botTrump";setTimeout(()=>{const chosen=SUITS[Math.floor(Math.random()*4)];pickTrump(chosen.s,chosen.n,true)},500)}
+function pickTrump(suit,name,bot=false){if(phase!=="draft"&&phase!=="botTrump")return;if(!bot&&bidder!==0)return;trump=suit;trumpName=name||SUITS.find(s=>s.s===suit)?.n||suit;phase="playing";turn=(dealer+1)%5;trickNo=0;trick=[];players.forEach(p=>p.roundPoints=0);setPanel("trumpPanel",false);document.getElementById("statusMsg").textContent="الحكم "+trumpName+" • يبدأ اللعب من أول لاعب بعد الموزّع بعكس اتجاه الساعة";document.getElementById("midanStatus").textContent="الحكم: "+trumpName;renderAll();nextPlay()}
+function legalCards(player){const hand=players[player]?.hand||[];if(trick.length===0)return hand;const sameSuit=hand.filter(c=>c.suit===leadSuit);return sameSuit.length?sameSuit:hand}
+function selectCard(i){if(phase!=="playing"||turn!==0)return;const c=players[0].hand[i];if(!c)return;if(trick.length&&players[0].hand.some(x=>x.suit===leadSuit)&&c.suit!==leadSuit){document.getElementById("statusMsg").textContent="يجب أن تلعب من نفس النوع المفتوح ما دام لديك منه ورقة";return}selectedCard=i;renderHand()}
+function throwCard(){if(phase!=="playing"||turn!==0||selectedCard===null)return;const c=players[0].hand[selectedCard];if(!c)return;if(trick.length&&players[0].hand.some(x=>x.suit===leadSuit)&&c.suit!==leadSuit){selectedCard=null;renderHand();document.getElementById("statusMsg").textContent="ممنوع مخالفة النوع: العب من نفس نوع أول ورقة";return}players[0].hand.splice(selectedCard,1);selectedCard=null;playCard(0,c)}
+function nextPlay(){if(phase!=="playing")return;renderAll();if(turn===0){document.getElementById("handHint").textContent=trick.length?"دورك الآن • اتبع النوع المفتوح إن كان لديك":"دورك الآن • اختر ورقة";setPanel("bidPanel",false);startClock(()=>{const legal=legalCards(0);if(legal.length){const c=legal[Math.floor(Math.random()*legal.length)];const i=players[0].hand.indexOf(c);players[0].hand.splice(i,1);selectedCard=null;playCard(0,c)}})}else{document.getElementById("handHint").textContent="بانتظار دورك";setTimeout(()=>{if(phase!=="playing"||turn===0)return;let h=players[turn].hand;const legal=legalCards(turn);if(!legal.length)return;const card=legal[Math.floor(Math.random()*legal.length)];h.splice(h.indexOf(card),1);playCard(turn,card)},RULES.BOT_TURN_SEC*1000)}}
+function playCard(player,card){clearInterval(roundTimer);clearTimeout(roundTimer);if(phase!=="playing")return;if(trick.length&&players[player].hand.some(x=>x.suit===leadSuit)&&card.suit!==leadSuit){document.getElementById("statusMsg").textContent="مخالفة النوع غير مسموحة؛ يجب اتباع النوع المفتوح";return}if(trick.length===0)leadSuit=card.suit;trick.push({player,card});document.getElementById("statusMsg").textContent=players[player].name+" لعب "+card.rank+card.suit;renderAll();if(trick.length===5){setTimeout(resolveTrick,800)}else{turn=(player+1)%5;nextPlay()}}
+function winnerScore(card){return STRENGTH[card.rank]}
+function resolveTrick(){let winning=trick[0];for(const item of trick.slice(1)){let a=item.card,b=winning.card;let aTrump=a.suit===trump,bTrump=b.suit===trump;let aLead=a.suit===leadSuit,bLead=b.suit===leadSuit;let wins=false;if(aTrump&&!bTrump)wins=true;else if(aTrump&&bTrump&&winnerScore(a)>winnerScore(b))wins=true;else if(!aTrump&&!bTrump&&aLead&&bLead&&winnerScore(a)>winnerScore(b))wins=true;else if(!aTrump&&!bTrump&&aLead&&!bLead)wins=true;if(wins)winning=item}
+let pts=trick.reduce((sum,x)=>sum+cardPoints(x.card),0);players[winning.player].roundPoints+=pts;roundWinner=winning.player;document.getElementById("statusMsg").textContent=players[winning.player].name+" أخذ الأكلة • "+pts+" نقطة";trick=[];trickNo++;if(trickNo>=RULES.TOTAL_TRICKS){setTimeout(endRound,900);return}turn=winning.player;document.getElementById("roundTrickLbl").textContent=`لفة ${trickNo+1}/8`;renderAll();setTimeout(nextPlay,650)}
+function cardPoints(c){if(c.rank==="2"&&c.suit==="♣️")return 25;if(c.rank==="2")return 10;return POINTS[c.rank]||0}
+function endRound(){clearInterval(roundTimer);let bidderPlayer=players[bidder];let success=bidderPlayer.roundPoints>=currentBid;if(success){bidderPlayer.stars+=1;document.getElementById("statusMsg").textContent="نجح صاحب المبايعة! حصل على نجمة واحدة ⭐"}else{bidderPlayer.stars=Math.max(0,bidderPlayer.stars-1);document.getElementById("statusMsg").textContent="لم يحقق صاحب المبايعة السوم؛ خسر نجمة واحدة"}renderAll();let champion=players.find(p=>p.stars>=RULES.TARGET_STARS);setTimeout(()=>{if(champion){finishMatch(champion)}else{alert((success?"نجاح المبايعة":"إخفاق المبايعة")+"\nنقاط صاحب المبايعة: "+bidderPlayer.roundPoints+"\nالسوم: "+currentBid+"\nنجومه: "+bidderPlayer.stars);dealer=(dealer+1)%5;startNextRound()}},400)}
+function startNextRound(){deck=buildDeck();midan=[];for(let i=0;i<5;i++)midan.push(deck.pop());players.forEach(p=>{p.hand=[];p.roundPoints=0;for(let j=0;j<7;j++)p.hand.push(deck.pop())});bidder=null;currentBid=0;passes=0;trump=null;trumpName="-";trickNo=0;trick=[];bidTurn=(dealer+1)%5;phase="bidding";document.getElementById("midanStatus").textContent="أوراق الميدان (5 مقلوبة)";document.getElementById("midanCards").innerHTML=midan.map(()=>cardHTML(null,true)).join("");document.getElementById("statusMsg").textContent="جولة جديدة • المبايعة تبدأ بعد الموزّع بعكس اتجاه الساعة";renderAll();advanceBidding()}
+function finishMatch(winner){gameOver=true;phase="finished";clearInterval(roundTimer);let reward=winPerPlayer*4;if(winner.isHuman){coins+=reward;save()}alert("🏆 انتهت المباراة!\nالفائز: "+winner.name+"\n"+(winner.isHuman?"أضيفت إلى رصيدك "+reward.toLocaleString()+" كونز":"انتهت المباراة بفوز "+winner.name));openView("lobby");switchTab("stages")}
+function requestSurrender(){if(phase==="idle"||phase==="finished")return;if(confirm("هل تريد إعلان الاستسلام وإنهاء مشاركتك في هذه النسخة التجريبية؟")){clearInterval(roundTimer);alert("تم إنهاء الجولة محلياً. لا يوجد حالياً تصويت لاعبين حقيقيين في النسخة المحلية.");phase="finished";openView("lobby")}}
+function addCoins(n){coins+=n;save();alert("تمت إضافة "+n.toLocaleString()+" كونز تجريبية إلى رصيدك.")}
+function spendCoins(n){if(coins<n){alert("رصيدك غير كافٍ.");return}coins-=n;save();alert("تم شراء بطاقة الشرف التجريبية.")}
+function claimTask(id,n){let key="turub_task_"+new Date().toDateString();if(localStorage.getItem(key)){alert("استلمت مكافأة الجلسة اليومية اليوم.");return}localStorage.setItem(key,"1");coins+=n;save();document.getElementById(id).textContent="تم الاستلام";document.getElementById(id).disabled=true}
+function spinSixWheel(){let key="turub_wheel_"+new Date().toDateString();if(localStorage.getItem(key)){alert("استخدمت محاولة اليوم.");return}localStorage.setItem(key,"1");let vals=[100,500,1000,2000,5000,10000],v=vals[Math.floor(Math.random()*vals.length)];let disc=document.getElementById("wheelDisc");disc.animate([{transform:"rotate(0)"},{transform:"rotate(1440deg)"},{transform:"rotate(1620deg)"}],{duration:2300,easing:"ease-out"});setTimeout(()=>{coins+=v;save();document.getElementById("wheelMsg").textContent="مبروك! ربحت "+v.toLocaleString()+" كونز";document.getElementById("spinBtn").disabled=true},2300)}
+function renderFriends(){let names=["سالم","مازن","آدم","ليلى","راشد"];document.getElementById("friendsCountBadge").textContent="0 صديق";document.getElementById("friendsListBox").innerHTML=names.map(n=>`<div class="friend-row"><span>${n}</span><button class="btn-act" onclick="addFriend(this,'${n}')">إضافة صديق</button></div>`).join("")}
+function addFriend(btn,name){btn.textContent="تم إرسال الطلب";btn.disabled=true;btn.classList.add("status-wait")}
+function sayPhrase(t){document.getElementById("voiceBanner").textContent="🎙️ "+t;if(voiceOn&&"speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=1.02;u.pitch=1;speechSynthesis.speak(u)}}
+function toggleVoice(){voiceOn=!voiceOn;alert(voiceOn?"تم تفعيل الصوت":"تم إيقاف الصوت")}
+function toggleMusic(){musicOn=!musicOn;if(musicOn){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();playTone()}catch(e){}}else if(audioCtx){audioCtx.close();audioCtx=null}alert(musicOn?"تم تفعيل نغمة تجريبية":"تم إيقاف الصوت الموسيقي")}
+function playTone(){if(!musicOn||!audioCtx)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=220;g.gain.value=.025;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.22);setTimeout(()=>{if(musicOn)playTone()},900)}
+renderFriends();updateCoins();switchTab("stages");
+</script>
+</body>
+</html>
